@@ -16,7 +16,7 @@ useEffect(() => {
 useEffect(() => {
   const wordInterval = setInterval(() => {
     setCurrentWordIndex((prev) => (prev + 1) % rotatingWords.length);
-  }, 2000);
+  },10000);
   
   return () => clearInterval(wordInterval);
 }, []);
@@ -130,7 +130,7 @@ const itemVariants = {
 };
 
 return (
-  <div id='homePage' className="relative min-h-screen overflow-hidden bg-gray-900 text-white">
+  <div id='homepage' className="relative min-h-screen overflow-hidden bg-gray-900 text-white">
     {/* Entry overlay animation */}
     <AnimatePresence>
       {!isLoaded && (
@@ -185,15 +185,15 @@ return (
       animate="visible"
     >
       {/* Greeting tag */}
-      <motion.div variants={itemVariants} className="mb-6">
-        <div className="inline-flex items-center px-3 py-1.5 bg-emerald-900/30 backdrop-blur-sm rounded-full border border-emerald-700/40 mb-8">
+      <motion.div variants={itemVariants} className="mb-1">
+        <div className="inline-flex items-center px-3 py-1.5 mt-3 bg-emerald-900/30 backdrop-blur-sm rounded-full border border-emerald-700/40 mb-8">
           <motion.div 
             className="w-2 h-2 bg-amber-400 rounded-full mr-2"
             animate={{ scale: [1, 1.5, 1] }}
             transition={{ duration: 2, repeat: Infinity }}
           ></motion.div>
           <p className="text-emerald-300 font-mono text-sm tracking-wider">
-            Namaste 🙏 · available for work
+            Namaste 🙏  available for work
           </p>
         </div>
       </motion.div>
@@ -315,16 +315,23 @@ return (
 
       {/* Social icons */}
       <motion.div variants={itemVariants} className="flex gap-8">
-        {[FaGithub, FaLinkedin, FaTwitter].map((Icon, index) => (
+        {[
+            { icon: <FaGithub size={22} />, href: "https://github.com/anurag-pverma", label: "GitHub" },
+            { icon: <FaLinkedin size={22} />, href: "https://www.linkedin.com/in/anurag-verma-935bbb138/", label: "LinkedIn" },
+            { icon: <FaTwitter size={22} />, href: "https://x.com/i/flow/login?redirect_after_login=%2FAnuragV01335988", label: "Email" }
+        ].map((social, index) => (
           <motion.a 
             key={index}
-            href="#" 
+            href={social.href} 
+             target="_blank"
+             rel="noreferrer"
             className="text-emerald-300/70 hover:text-amber-300 transition-all duration-300 relative"
             aria-label={`Social media link ${index + 1}`}
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
           >
-            <Icon size={22} />
+            {social.icon}           
+
             <motion.div
               className="absolute -inset-4 rounded-full"
               initial={{ background: "radial-gradient(circle, rgba(16, 185, 129, 0) 0%, rgba(16, 185, 129, 0) 100%)" }}
@@ -339,29 +346,44 @@ return (
 
       {/* Tech stack with flip cards */}
       <motion.div
-        className="absolute bottom-10 right-10 hidden lg:flex gap-3"
-        variants={itemVariants}
+  className="absolute bottom-10 right-10 hidden lg:flex gap-3"
+  variants={itemVariants}
+>
+  {['React', 'Node.js', 'TypeScript', 'MongoDB', 'Tailwind'].map((tech, i) => (
+    <motion.div
+      key={i}
+      className="relative w-28 h-10"
+      style={{ perspective: 1000 }}
+    >
+      <motion.div
+        className="w-full h-full transition-transform duration-500"
+        whileHover={{ rotateY: 180 }}
+        style={{ transformStyle: 'preserve-3d' }}
       >
-        {['React', 'Node.js', 'TypeScript', 'MongoDB', 'Tailwind'].map((tech, i) => (
-          <motion.div 
-            key={i}
-            className="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-900/30 backdrop-blur-sm border border-emerald-700/40 text-emerald-200"
-            whileHover={{ rotateY: 180, scale: 1.1 }}
-            transition={{ duration: 0.5 }}
-            style={{ perspective: 1000 }}
-          >
-            <motion.div 
-              className="w-full h-full relative"
-              style={{ transformStyle: "preserve-3d" }}
-              whileHover={{ rotateY: 180 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="absolute inset-0 backface-hidden">{tech}</div>
-              <div className="absolute inset-0 backface-hidden" style={{ transform: "rotateY(180deg)" }}>🚀</div>
-            </motion.div>
-          </motion.div>
-        ))}
+        {/* Front Side */}
+        <div
+          className="absolute w-full h-full px-4 py-2 rounded-full text-xs font-medium bg-emerald-900/30 backdrop-blur-sm border border-emerald-700/40 text-emerald-200 flex items-center justify-center"
+          style={{
+            backfaceVisibility: 'hidden',
+          }}
+        >
+          {tech}
+        </div>
+
+        {/* Back Side */}
+        <div
+          className="absolute w-full h-full px-4 py-2 rounded-full text-xs font-medium bg-emerald-700/40 backdrop-blur-sm border border-emerald-700 text-emerald-100 flex items-center justify-center"
+          style={{
+            transform: 'rotateY(180deg)',
+            backfaceVisibility: 'hidden',
+          }}
+        >
+          🚀
+        </div>
       </motion.div>
+    </motion.div>
+  ))}
+</motion.div>
     </motion.div>
 
     {/* Signature corner effect */}

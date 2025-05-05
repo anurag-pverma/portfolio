@@ -55,10 +55,10 @@ return (
         <div className="flex flex-col items-center text-sm">
           <p className="text-emerald-100 font-medium mb-3">Quick Links</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 justify-center">
-            {["Home", "Skills", "Projects", "Contact"].map((link, i) => (
+            {["Home", "Skills", "Project", "Contact"].map((link, i) => (
               <motion.a 
                 key={i}
-                href={`#${link.toLowerCase()}`}
+                href={`#${link.toLowerCase()}page`}
                 className="text-emerald-100/70 hover:text-amber-300 transition-colors duration-300"
                 whileHover={{ x: 3 }}
               >
@@ -79,7 +79,7 @@ return (
                 target="_blank"
                 rel="noreferrer"
                 className="p-2 bg-emerald-900/30 backdrop-blur-sm rounded-full border border-emerald-700/40 text-emerald-300 hover:text-amber-300 hover:border-amber-500/50 transition-colors duration-300"
-                whileHover={{ y: -3, scale: 1.1 }}
+                whileHover={{ y: -3, scale: 1.1}}
                 aria-label={social.label}
               >
                 {social.icon}

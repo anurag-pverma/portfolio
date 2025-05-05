@@ -87,11 +87,11 @@ useEffect(() => {
 }, [isOpen]);
 
 const navItems = [
-  { name: 'Home', href: '#homePage' },
-  { name: 'About', href: '#aboutPage' },
-  { name: 'Skills', href: '#skillsPage' },
-  { name: 'Project', href: '#project' },
-  { name: 'Contact', href: '#contact' }
+  { name: 'Home', href: '#homepage' },
+  { name: 'About', href: '#aboutpage' },
+  { name: 'Skills', href: '#skillspage'},
+  { name: 'Project', href: '#projectpage'},
+  { name: 'Contact', href: '#contactpage'}
 ];
 
 return (

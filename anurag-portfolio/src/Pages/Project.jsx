@@ -159,7 +159,7 @@ const itemVariants = {
 };
 
 return (
-  <div className="relative min-h-screen overflow-hidden bg-gray-900 text-white py-20 px-6">
+  <div id='projectpage' className="relative min-h-screen overflow-hidden bg-gray-900 text-white py-20 px-6">
     {/* Entry overlay animation */}
     <AnimatePresence>
       {!isLoaded && (
