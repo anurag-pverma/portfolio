@@ -114,17 +114,19 @@ const skillCategories = [
     category: "State Management",
     icon: <FaLayerGroup className="text-amber-400" size={22} />,
     skills: [
-      { name: "Redux", level: 85 },
-      { name: "Context API", level: 85 },
+      { name: "Redux", level: 50 },
+      { name: "Context API", level: 50 },
     ],
   },
   {
     category: "Backend Integration",
     icon: <FaServer className="text-emerald-400" size={22} />,
     skills: [
-      { name: "Node.js", level: 75 },
-      { name: "Express.js", level: 75 },
-      { name: "MongoDB", level: 70 },
+      { name: "Python", level: 50 },
+      { name: "SQL", level: 50 },
+      { name: "Node.js", level: 30 },
+      { name: "Express.js", level: 20 },
+      { name: "MongoDB", level: 30 },
     ],
   },
   {
